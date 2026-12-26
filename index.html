@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sân chơi React · Buổi 2</title>
+    <link rel="icon" href="img/paw-prints.png" />
+    <link rel="stylesheet" href="assets/app.css" />
+    <!-- Thư viện để sẵn trong thư mục vendor/: mở file này là chạy, không cần mạng, không cần npm install -->
+    <script src="vendor/react.development.js"></script>
+    <script src="vendor/react-dom.development.js"></script>
+    <script src="vendor/babel.min.js"></script>
+    <script src="assets/zoo-api.js"></script>
+    <script src="assets/router-shim.js"></script>
+    <script src="assets/examples.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
+        <a class="brand" href="#">
+          <img src="img/paw-prints.png" alt="" width="40" height="40" />
+          <span>
+            <b>Sân chơi React</b>
+            <small>Buổi 2 · Sở thú &amp; Vườn trái cây</small>
+          </span>
+        </a>
+        <nav id="nav"></nav>
+        <p class="side-foot">
+          Hình minh hoạ: Microsoft Fluent Emoji (MIT).<br />
+          React 18 bản chạy thẳng trên trình duyệt — cách viết giống React 19.
+        </p>
+      </aside>
+
+      <main>
+        <header class="ex-head">
+          <div class="ex-tag" id="ex-tag"></div>
+          <h1 id="ex-title"></h1>
+          <p id="ex-desc"></p>
+        </header>
+
+        <div class="toolbar">
+          <div class="seg" id="mode-seg">
+            <button id="mode-ok" class="on">✅ Bản đúng</button>
+            <button id="mode-bad">🙀 Thử bản sai</button>
+          </div>
+          <button id="btn-run" class="tool">▶ Chạy lại</button>
+          <button id="btn-reset" class="tool">↺ Về code gốc</button>
+          <label class="api-mode" id="api-box" hidden>
+            zoo-api trả về:
+            <select id="api-mode">
+              <option value="ok">danh sách thú</option>
+              <option value="empty">danh sách rỗng</option>
+              <option value="error">lỗi mạng</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="bad-banner" id="bad-banner" hidden></div>
+
+        <div class="work">
+          <section class="editor-wrap">
+            <div class="pane-title">
+              <b>App.jsx</b>
+              <span>Sửa thoải mái — kết quả tự chạy lại</span>
+            </div>
+            <div class="editor">
+              <pre id="hl" aria-hidden="true"></pre>
+              <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+          </section>
+
+          <section class="out">
+            <div class="browser" id="browser">
+              <div class="tabbar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="tab" id="tab-title"></span>
+              </div>
+              <div class="urlbar"><span id="url">localhost:5173/</span></div>
+              <div class="preview" id="preview-root"></div>
+              <div class="error-box" id="error-box" hidden></div>
+            </div>
+            <div class="console">
+              <div class="pane-title">
+                <b>Console</b>
+                <span>như tab Console trong DevTools (F12)</span>
+                <button id="btn-clear">Xoá</button>
+              </div>
+              <ul id="logs"></ul>
+            </div>
+          </section>
+        </div>
+
+        <section class="tries" id="tries-box">
+          <h3>🧪 Thử thêm</h3>
+          <ul id="tries"></ul>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
