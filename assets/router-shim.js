@@ -8,12 +8,36 @@
 window.RouterShim = (function () {
   const h = React.createElement;
   let path = '/';
+  let stack = ['/'];
+  let index = 0;
   const subs = new Set();
 
-  function setPath(p) {
-    if (typeof p === 'number') return; // navigate(-1) không mô phỏng
-    path = p.startsWith('/') ? p : '/' + p;
+  function notify() {
     subs.forEach(function (f) { f(); });
+  }
+  function normalizePath(p) {
+    const raw = String(p || '/').trim() || '/';
+    return raw.startsWith('/') ? raw : '/' + raw;
+  }
+  function setPath(p, opts) {
+    if (typeof p === 'number') {
+      const target = Math.max(0, Math.min(stack.length - 1, index + p));
+      if (target === index) return;
+      index = target;
+      path = stack[index];
+      notify();
+      return;
+    }
+    const next = normalizePath(p);
+    if (opts && opts.replace) {
+      stack[index] = next;
+    } else if (next !== path) {
+      stack = stack.slice(0, index + 1);
+      stack.push(next);
+      index = stack.length - 1;
+    }
+    path = next;
+    notify();
   }
   function subscribe(f) {
     subs.add(f);
@@ -96,6 +120,16 @@ window.RouterShim = (function () {
     useLocation: function () { return { pathname: useRouter('useLocation()').path }; },
     subscribe: subscribe,
     getPath: function () { return path; },
-    reset: function () { setPath('/'); },
+    canBack: function () { return index > 0; },
+    canForward: function () { return index < stack.length - 1; },
+    back: function () { setPath(-1); },
+    forward: function () { setPath(1); },
+    go: function (p) { setPath(p); },
+    reset: function () {
+      stack = ['/'];
+      index = 0;
+      path = '/';
+      notify();
+    },
   };
 })();
