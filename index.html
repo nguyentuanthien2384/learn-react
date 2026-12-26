@@ -15,7 +15,7 @@
     <script src="assets/examples.js"></script>
   </head>
   <body>
-    <div class="app">
+    <div class="app" id="app-shell">
       <aside class="side">
         <a class="brand" href="#">
           <img src="img/paw-prints.png" alt="" width="40" height="40" />
@@ -33,7 +33,10 @@
 
       <main>
         <header class="ex-head">
-          <div class="ex-tag" id="ex-tag"></div>
+          <div class="ex-top">
+            <button id="btn-sidebar" class="sidebar-toggle" type="button" title="Ẩn/hiện danh mục bài học (chế độ trình chiếu)">☰ Danh mục</button>
+            <div class="ex-tag" id="ex-tag"></div>
+          </div>
           <h1 id="ex-title"></h1>
           <p id="ex-desc"></p>
         </header>
@@ -44,7 +47,9 @@
             <button id="mode-bad">🙀 Thử bản sai</button>
           </div>
           <button id="btn-run" class="tool">▶ Chạy lại</button>
-          <button id="btn-reset" class="tool">↺ Về code gốc</button>
+          <button id="btn-reset" class="tool" title="Xoá bản nháp của bài này và quay về code gốc">↺ Về code gốc</button>
+          <button id="btn-diff" class="tool" type="button" hidden>🔍 So sánh đúng / sai</button>
+          <button id="btn-share" class="tool" type="button" title="Tạo và chép link chia sẻ đoạn code hiện tại">🔗 Chia sẻ</button>
           <label class="api-mode" id="api-box" hidden>
             zoo-api trả về:
             <select id="api-mode">
@@ -57,15 +62,44 @@
 
         <div class="bad-banner" id="bad-banner" hidden></div>
 
+        <section class="diff-panel" id="diff-panel" hidden>
+          <div class="diff-head">
+            <div class="diff-titles">
+              <span class="diff-badge bad" id="diff-left-title">🙀 Bản sai</span>
+              <span class="diff-vs">⇄</span>
+              <span class="diff-badge ok" id="diff-right-title">✅ Bản đúng</span>
+              <span class="diff-stats" id="diff-stats"></span>
+            </div>
+            <button type="button" class="diff-close" id="btn-diff-close" title="Đóng khung so sánh (Esc)">✕ Đóng</button>
+          </div>
+          <div class="diff-note" id="diff-note" hidden></div>
+          <div class="diff-table-wrap">
+            <table class="diff-table" id="diff-table"></table>
+          </div>
+        </section>
+
         <div class="work">
           <section class="editor-wrap">
             <div class="pane-title">
               <b>App.jsx</b>
-              <span>Sửa thoải mái — kết quả tự chạy lại</span>
+              <span id="draft-badge" class="draft-badge" hidden title="Code đã sửa được tự động lưu trên trình duyệt">● Đã lưu nháp</span>
+              <span class="pane-hint">Tự lưu nháp &amp; tự chạy lại</span>
+              <div class="editor-actions">
+                <button type="button" id="btn-font-dec" class="ed-btn" title="Thu nhỏ cỡ chữ code">A-</button>
+                <button type="button" id="btn-font-inc" class="ed-btn" title="Phóng to cỡ chữ code (trình chiếu)">A+</button>
+                <button type="button" id="btn-copy" class="ed-btn" title="Chép toàn bộ code App.jsx">📋 Chép</button>
+              </div>
             </div>
             <div class="editor">
-              <pre id="hl" aria-hidden="true"></pre>
-              <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+              <div class="gutter" id="gutter" aria-hidden="true"></div>
+              <div class="code-area">
+                <div class="line-bg" id="line-bg" aria-hidden="true">
+                  <div class="active-line" id="active-line" hidden></div>
+                  <div class="error-line" id="error-line" hidden></div>
+                </div>
+                <pre id="hl" aria-hidden="true"></pre>
+                <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+              </div>
             </div>
           </section>
 
@@ -75,7 +109,14 @@
                 <span class="dots"><i></i><i></i><i></i></span>
                 <span class="tab" id="tab-title"></span>
               </div>
-              <div class="urlbar"><span id="url">localhost:5173/</span></div>
+              <div class="urlbar">
+                <button type="button" class="url-nav" id="url-back" title="Quay lại trang trước (Back)" disabled>←</button>
+                <button type="button" class="url-nav" id="url-fwd" title="Tiến tới trang sau (Forward)" disabled>→</button>
+                <form class="url-form" id="url-form">
+                  <span class="url-host">localhost:5173</span>
+                  <input id="url-input" type="text" value="/" spellcheck="false" autocomplete="off" aria-label="Đường dẫn trình duyệt giả" title="Gõ đường dẫn (ví dụ /animals/2) rồi nhấn Enter" />
+                </form>
+              </div>
               <div class="preview" id="preview-root"></div>
               <div class="error-box" id="error-box" hidden></div>
             </div>
